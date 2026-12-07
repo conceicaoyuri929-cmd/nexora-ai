@@ -1,0 +1,13 @@
+
+{
+  "name": "nexora-ai",
+  "version": "1.0.0",
+  "description": "Inteligência artificial NEXORA AI",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
