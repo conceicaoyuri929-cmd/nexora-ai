@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXORA AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f6ff;color:#20243a}
+header{padding:20px;background:white;border-bottom:1px solid #ddd;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:bold;color:#6555dc}
+main{max-width:750px;margin:30px auto;padding:15px}
+h1{text-align:center;color:#6555dc}
+#chat{background:white;border-radius:18px;padding:18px;min-height:350px;box-shadow:0 5px 25px #0001}
+.msg{padding:12px 15px;margin:10px 0;border-radius:13px;white-space:pre-wrap;line-height:1.5}
+.user{background:#e9e5ff;margin-left:35px}
+.bot{background:#f1f3fa;margin-right:35px}
+form{display:flex;gap:8px;margin-top:15px}
+input{flex:1;min-width:0;padding:15px;border:1px solid #ccc;border-radius:12px;font-size:16px}
+button{border:0;border-radius:12px;background:#6555dc;color:white;padding:0 20px;font-size:16px}
+button:disabled{opacity:.5}
+small{display:block;text-align:center;color:#888;margin-top:15px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">✦ NEXORA AI</div>
+<div>Inteligência artificial</div>
+</header>
+<main>
+<h1>O que vamos descobrir hoje?</h1>
+<div id="chat">
+<div class="msg bot">Olá! Eu sou a NEXORA AI. Como posso ajudar você hoje? 🚀</div>
+</div>
+<form id="form">
+<input id="message" placeholder="Pergunte alguma coisa..." autocomplete="off" required>
+<button id="send">Enviar</button>
+</form>
+<small>NEXORA AI • Sua inteligência artificial</small>
+</main>
+<script>
+const form=document.getElementById("form");
+const input=document.getElementById("message");
+const chat=document.getElementById("chat");
+const send=document.getElementById("send");
+
+function addMessage(text,type){
+const div=document.createElement("div");
+div.className="msg "+type;
+div.textContent=text;
+chat.appendChild(div);
+chat.scrollTop=chat.scrollHeight;
+}
+
+form.addEventListener("submit",async(e)=>{
+e.preventDefault();
+const message=input.value.trim();
+if(!message)return;
+addMessage(message,"user");
+input.value="";
+send.disabled=true;
+send.textContent="...";
+const loading=document.createElement("div");
+loading.className="msg bot";
+loading.textContent="A NEXORA está pensando...";
+chat.appendChild(loading);
+try{
+const response=await fetch("/api/chat",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({message})
+});
+const data=await response.json();
+loading.textContent=data.reply||data.error||"Não consegui responder.";
+}catch(error){
+loading.textContent="Erro de conexão. Tente novamente.";
+}
+send.disabled=false;
+send.textContent="Enviar";
+});
+</script>
+</body>
+</html>
